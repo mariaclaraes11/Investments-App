@@ -1,30 +1,32 @@
 import { html, render, Component } from './vendor/htm-preact.mjs';
 
-/* ───────────── Dados (30 nov 2026) ───────────── */
-const INF = 3.8, SCALE = 5.5;
+/* ───────────── Dados (7 dez 2026) ───────────── */
+const INF = 3.4, SCALE = 5.5;
 const pct = (n, d = 2) => n.toFixed(d).replace('.', ',') + '%';
 const eur = n => (n < 0 ? '−' : '') + '€' + String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 const P = [
-  { id:'tr', name:'Trade Republic', product:'Conta à ordem remunerada', kind:'Corretora', mono:'TR', best:4.00, rateText:'4,00% / 2,50%', cap:'€20.000 a 4% (novos clientes); 2,50% acima, sem limite', pay:'Diário, pago mensalmente', tax:'Retido na fonte (IBAN PT)', promo:true, tag:'Novos clientes', checked:'30 nov 2026',
-    notes:['Novos clientes desde 12 nov 2026: 4% TANB (4,07% TAE) até €20.000, até 1 mar 2027.','Acima de €20.000 e para clientes existentes: 2,50% (taxa de depósito do BCE).','A promo anterior de 3% acabou a 27 nov 2026: quem a tinha passou para 2,50%.','Clientes atuais podem ter 4% durante 2 meses por cada amigo convidado (máx. 4).','A Trade Republic pode mudar ou acabar a promo antes de 1 mar 2027.','Parte do saldo vai para fundos monetários, que não têm a garantia de depósitos.','IBAN português (PT50); juros diários, pagos mensalmente, 28% retido na fonte.'] },
-  { id:'t212', name:'Trading 212', product:'Cash remunerado', kind:'Corretora', mono:'T2', best:2.50, rateText:'2,50%', cap:'Até €100.000 · promo de 4,20% acabou a 30 nov', pay:'Diário', tax:'Não retido — declarar no Anexo J', ended:true, tag:'Promo acabou', checked:'30 nov 2026',
-    notes:['A promo de 4,20% durante 4 meses só valia para contas abertas até 30 nov 2026. Não houve prolongamento.','Quem abriu a tempo mantém os 4,20% durante 4 meses (até €100.000), se ativou os juros nos 10 dias seguintes.','Contas novas a partir de 1 dez: 2,50% (alguns sites indicam 2,3%; confirma na app).','Entidade não portuguesa: os juros NÃO são retidos na fonte e têm de ser declarados (Anexo J).','O dinheiro fica em fundos monetários, sem a garantia de depósitos.'] },
-  { id:'xtb', name:'XTB', product:'Juros sobre saldo não investido', kind:'Corretora', mono:'XT', best:4.50, rateText:'4,50% (90 dias) / 1,10%', cap:'€20.000 · contas abertas até 31 dez 2026', pay:'Diário, pago mensalmente', tax:'Retido na fonte', promo:true, tag:'90 dias', checked:'30 nov 2026',
-    notes:['Boas-vindas de 4,50% nos primeiros 90 dias, até €20.000.','Condição: comprar ou vender pelo menos 1 ação ou ETF inteiro em cada mês. Frações, CFD e planos de investimento não contam. Mês sem ordem rende 1,10%.','Depois desce para 1,10%, a taxa de quem já tem conta.','Válido para contas abertas entre 14 out e 31 dez 2026, sem conta XTB nos últimos 12 meses.'] },
-  { id:'revolut', name:'Revolut', product:'Cofres remunerados', kind:'Neobanco', mono:'RV', best:2.25, rateText:'1,50%–2,25%', cap:'Até €100.000', pay:'Diário', tax:'Retido na fonte (IBAN PT)', checked:'30 nov 2026',
-    notes:['Por plano: Standard/Plus 1,50%, Premium 1,75%, Metal 2,00%, Ultra 2,25%.','Alguns sites mostram até 2,75% no Ultra; confirma na app.','Os planos pagos têm mensalidade, que come parte dos juros.','Depósitos cobertos pelo fundo de garantia de depósitos lituano.'] },
-  { id:'bankinter', name:'Bankinter', product:'Conta Mais Ordenado / Online', kind:'Banco', mono:'BK', best:5.00, rateText:'5,00% → 2,00% / 3,00%', cap:'€10.000 (Mais Ordenado) · €100.000 (Online)', pay:'Mensal', tax:'Retido na fonte', salary:true, promo:true, tag:'Com ordenado', checked:'30 nov 2026',
+  { id:'tr', name:'Trade Republic', product:'Conta à ordem remunerada', kind:'Corretora', mono:'TR', best:4.00, rateText:'4,00% / 2,50%', cap:'€20.000 a 4% (novos clientes); 2,50% acima, sem limite', pay:'Diário, pago mensalmente', tax:'Retido na fonte (IBAN PT)', promo:true, tag:'Novos clientes', checked:'7 dez 2026',
+    notes:['Novos clientes desde 12 nov 2026: 4% TANB (4,07% TAE) até €20.000, até 1 mar 2027. Confirmado a 7 dez.','Acima de €20.000 e para clientes existentes: 2,50% (taxa de depósito do BCE).','Clientes atuais podem ter 4% durante 2 meses por cada amigo convidado (máx. 4).','A Trade Republic pode mudar ou acabar a promo antes de 1 mar 2027.','Parte do saldo vai para fundos monetários, que não têm a garantia de depósitos.','IBAN português (PT50); juros diários, pagos mensalmente, 28% retido na fonte.'] },
+  { id:'t212', name:'Trading 212', product:'Cash remunerado', kind:'Corretora', mono:'T2', best:2.80, rateText:'2,80%', cap:'Até €100.000', pay:'Diário', tax:'Não retido — declarar no Anexo J', checked:'7 dez 2026',
+    notes:['Contas novas em Portugal (Trading 212 EU GmbH): 2,80% sobre o saldo em euros até €100.000.','Contas mais antigas (Trading 212 Markets Ltd): 2,50%.','A promo de 4,20% durante 4 meses acabou a 30 nov 2026. Quem abriu a tempo mantém-na durante 4 meses.','Desde 3 dez só os primeiros €100.000 rendem juros.','Entidade não portuguesa: os juros NÃO são retidos na fonte e têm de ser declarados (Anexo J).','O dinheiro fica em fundos monetários, sem a garantia de depósitos.'] },
+  { id:'xtb', name:'XTB', product:'Juros sobre saldo não investido', kind:'Corretora', mono:'XT', best:4.50, rateText:'4,50% (90 dias) / 1,10%', cap:'€20.000 · contas abertas até 31 dez 2026', pay:'Diário, pago mensalmente', tax:'Retido na fonte', promo:true, tag:'90 dias', checked:'7 dez 2026',
+    notes:['Boas-vindas de 4,50% nos primeiros 90 dias, até €20.000.','Condição: comprar ou vender pelo menos 1 ação ou ETF inteiro em cada mês. Frações, CFD e planos de investimento não contam. Mês sem ordem rende 1,10%.','Depois desce para 1,10%, a taxa de quem já tem conta.','Válido para contas abertas entre 14 out e 31 dez 2026, sem conta XTB nos últimos 12 meses.','Quem já tinha conta antes de 14 out tem 2,60% durante 90 dias, até €100.000 (desde 30 nov).'] },
+  { id:'revolut', name:'Revolut', product:'Cofres remunerados', kind:'Neobanco', mono:'RV', best:2.75, rateText:'1,50%–2,75%', cap:'Até €100.000', pay:'Diário', tax:'Retido na fonte (IBAN PT)', checked:'7 dez 2026',
+    notes:['Por plano: Standard/Plus 1,50%, Premium 1,75%, Metal 2,50%, Ultra 2,75%.','Metal subiu de 2,00% para 2,50% e Ultra de 2,25% para 2,75%.','Os planos pagos têm mensalidade (Metal €17,99, Ultra €55), que come boa parte dos juros.','A simulação usa a taxa do plano grátis (1,50%).','Depósitos cobertos pelo fundo de garantia de depósitos lituano.'] },
+  { id:'bankinter', name:'Bankinter', product:'Conta Mais Ordenado / Online', kind:'Banco', mono:'BK', best:5.00, rateText:'5,00% → 2,00% / 3,00%', cap:'€10.000 (Mais Ordenado) · €100.000 (Online)', pay:'Mensal', tax:'Retido na fonte', salary:true, promo:true, tag:'Com ordenado', checked:'7 dez 2026',
     notes:['Conta Mais Ordenado: 5% no 1.º ano e 2% no 2.º, só sobre os primeiros €10.000.','Exige ordenado ou pensão de pelo menos €750 em 2 de cada 3 meses, cartão de crédito com 5 compras por período e não ter crédito à habitação no banco.','Conta Online: 3% nos primeiros 3 meses para novos clientes, depois 3% com ordenado ou 2,5% sem, até €100.000.'] },
-  { id:'ctt', name:'Banco CTT', product:'Conta Poupança Livre', kind:'Banco', mono:'CT', best:3.00, rateText:'3,00% / 0,50%', cap:'€5.000', pay:'Trimestral', tax:'Retido na fonte', salary:true, tag:'Com ordenado', checked:'30 nov 2026',
+  { id:'ctt', name:'Banco CTT', product:'Conta Poupança Livre', kind:'Banco', mono:'CT', best:3.00, rateText:'3,00% / 0,50%', cap:'€5.000', pay:'Trimestral', tax:'Retido na fonte', salary:true, tag:'Com ordenado', checked:'7 dez 2026',
     notes:['3% exige domiciliação de ordenado (mín. €800/mês) ou 3 débitos diretos ativos; sem isso, 0,50%.','Acima de €5.000 não rende. Máximo de €150 brutos por ano.','Movimentação livre, sem prazo.'] },
-  { id:'activo', name:'ActivoBank', product:'PoupeUp Premium', kind:'Banco', mono:'AB', best:2.50, rateText:'2,50%', cap:'Até €20.000', pay:'Mensal', tax:'Retido na fonte', checked:'16 nov 2026 (dados de 11 out)',
-    notes:['PoupeUp com Plano AB Premium: 2,50% até €20.000 (antes indicávamos 2,25%).','Exige o Plano AB Premium ativo na app. Aberta também a clientes atuais.','A campanha de 5% na Conta PoupeUp terminou em outubro.','Conta do grupo Millennium bcp.'] },
-  { id:'openbank', name:'Openbank', product:'Poupança Boas-vindas', kind:'Banco', mono:'OB', best:2.50, rateText:'2,50% → 2,00% / 1,00%', cap:'Até €500.000', tax:'Retido na fonte', promo:true, tag:'6 meses', checked:'30 nov 2026',
+  { id:'activo', name:'ActivoBank', product:'PoupeUp Premium', kind:'Banco', mono:'AB', best:2.50, rateText:'2,50%', cap:'Até €20.000', pay:'Mensal', tax:'Retido na fonte', checked:'7 dez 2026',
+    notes:['PoupeUp com Plano AB Premium: 2,50% até €20.000.','Alguns sites indicam 2,75%; confirma na app.','Exige o Plano AB Premium ativo na app (€8,99/mês + imposto do selo), que come parte dos juros. Aberta também a clientes atuais.','A campanha de 5% na Conta PoupeUp terminou em outubro.','Conta do grupo Millennium bcp.'] },
+  { id:'activodp', name:'ActivoBank', product:'Depósito Novos Clientes AB', kind:'Banco', mono:'AD', best:3.50, rateText:'3,50% (6m)', cap:'€500 a €100.000', pay:'No fim do prazo', tax:'Retido na fonte', promo:true, term:true, tag:'Novos clientes', checked:'7 dez 2026',
+    notes:['Depósito a prazo de 180 dias a 3,50% só para novos clientes do ActivoBank.','Entre €500 e €100.000. Não aceita reforços.','Levantar antes do fim faz perder os juros do montante levantado.','No fim renova à taxa normal, bem mais baixa: convém mudar o dinheiro.','Coberto pelo Fundo de Garantia de Depósitos até €100.000.'] },
+  { id:'openbank', name:'Openbank', product:'Poupança Boas-vindas', kind:'Banco', mono:'OB', best:2.50, rateText:'2,50% → 2,00% / 1,00%', cap:'Até €500.000', tax:'Retido na fonte', promo:true, tag:'6 meses', checked:'7 dez 2026',
     notes:['Exclusiva para novos clientes, 2,50% nos primeiros 6 meses.','Depois: 2,00% com ordenado ou transferência mensal de €700+, senão 1,00%.','Também tem depósito a prazo de 6 meses a 2,50% para novos clientes.'] },
-  { id:'klarna', name:'Klarna', product:'Poupança a prazo fixo', kind:'Banco', mono:'KL', best:3.24, rateText:'2,42% (6m) · 2,95% (12m) · 3,15% (24m) · 3,24% (48m)', cap:'Desde €1', tax:'Não retido — declarar no Anexo J', tag:'Prazo', term:true, checked:'30 nov 2026',
-    notes:['Taxa fixa garantida pelo prazo escolhido; o dinheiro fica preso até ao fim.','6 meses 2,42% (subiu de 2,15%), 12 meses 2,95%, 24 meses 3,15%, 36 meses 3,19%, 48 meses 3,24%.','Só dá para levantar nos primeiros 14 dias.','Também tem Conta Flex a 2,20% sem prazo (até 2,70% com planos pagos).','Banco sueco: não retém imposto, tens de declarar os juros no IRS.'] },
-  { id:'novobanco', name:'Novobanco', product:'DP Novos Recursos 12 meses', kind:'Banco', mono:'NB', best:3.00, rateText:'3,00%', cap:'€100 a €5.000 de dinheiro novo', tax:'Retido na fonte', tag:'Prazo', term:true, promo:true, checked:'30 nov 2026 (dados de 1 nov)',
+  { id:'klarna', name:'Klarna', product:'Poupança a prazo fixo', kind:'Banco', mono:'KL', best:3.57, rateText:'3,30% (3m) · 3,40% (6m) · 3,57% (12m) · 3,15% (24m)', cap:'Desde €1', tax:'Não retido — declarar no Anexo J', tag:'Prazo', term:true, checked:'7 dez 2026',
+    notes:['Taxa fixa garantida pelo prazo escolhido; o dinheiro fica preso até ao fim.','Subiu bastante: 3 meses 3,30%, 6 meses 3,40% (era 2,42%), 12 meses 3,57% (era 2,95%).','Prazos longos iguais: 24 meses 3,15%, 36 meses 3,19%, 48 meses 3,24%.','Alguns comparadores mostram 18 meses a 3,70%; confirma na app.','Só dá para levantar nos primeiros 14 dias.','Também tem Conta Flex a 2,20% sem prazo (até 2,70% com planos pagos).','Banco sueco: não retém imposto, tens de declarar os juros no IRS.'] },
+  { id:'novobanco', name:'Novobanco', product:'DP Novos Recursos 12 meses', kind:'Banco', mono:'NB', best:3.00, rateText:'3,00%', cap:'€100 a €5.000 de dinheiro novo', tax:'Retido na fonte', tag:'Prazo', term:true, promo:true, checked:'7 dez 2026',
     notes:['Depósito a prazo de 12 meses só para dinheiro novo no banco (transferido nos 30 dias anteriores).','Montante entre €100 e €5.000. Só no site ou na app.','Para novos clientes há também um DP de 6 meses a 3,25%, a partir de €10.000.'] },
   { id:'montepio', name:'Banco Montepio', product:'Poupança Super', kind:'Banco', mono:'MP', best:2.25, rateText:'1,75%–2,25%', cap:'Varia por escalão', tax:'Retido na fonte',
     notes:['Estruturada em até 6 semestres; a taxa sobe por escalão atingido.','Saldos de conta à ordem rendem 0,00%.','Taxas do preçário de 14 set 2026.'] },
@@ -32,20 +34,20 @@ const P = [
     notes:['Entre as taxas mais baixas dos grandes bancos portugueses.',"\"Let's GO!\" exige que o saldo cresça um valor definido em cada período.",'Prazo mínimo de 6 meses na Conta Poupança Aforro.'] },
   { id:'big', name:'Banco BiG', product:'Conta BiG Aforro', kind:'Banco', mono:'BG', best:1.50, rateText:'1,00% / 1,50%', cap:'1 levantamento grátis/ano, até €100.000', pay:'Diário, pago trimestralmente', tax:'Retido na fonte',
     notes:['1,00% base; sobe para 1,50% após 3 meses seguidos de reforços de €150+.','Levantamentos extra perdem os juros desse mês.'] },
-  { id:'bigsd', name:'Banco BiG', product:'Super Depósito', kind:'Banco', mono:'BS', best:4.00, rateText:'4,00% (3m) · 3,50% (6m)', cap:'€5.000 a €50.000 (3m) · €10.000 a €50.000 (6m)', pay:'No fim do prazo', tax:'Retido na fonte', promo:true, term:true, tag:'Novos clientes', checked:'30 nov 2026',
+  { id:'bigsd', name:'Banco BiG', product:'Super Depósito', kind:'Banco', mono:'BS', best:4.00, rateText:'4,00% (3m) · 3,50% (6m)', cap:'€5.000 a €50.000 (3m) · €10.000 a €50.000 (6m)', pay:'No fim do prazo', tax:'Retido na fonte', promo:true, term:true, tag:'Novos clientes', checked:'7 dez 2026',
     notes:['Depósito a prazo para novos clientes, nos primeiros 3 meses como cliente, com dinheiro vindo de outro banco.','3 meses a 4,00% (€5.000 a €50.000) ou 6 meses a 3,50% (€10.000 a €50.000).','Um por morada. Levantar antes do fim custa a maior parte dos juros.','Coberto pelo Fundo de Garantia de Depósitos até €100.000.'] },
-  { id:'haitong', name:'Haitong Bank', product:'Depósito HB Sem Mobilização', kind:'Banco', mono:'HB', best:3.30, rateText:'3,05% (3m) · 3,20% (6m) · 3,25% (12m) · 3,30% (24m)', cap:'Sem mínimo', pay:'No fim do prazo', tax:'Retido na fonte', term:true, tag:'Prazo', checked:'30 nov 2026',
+  { id:'haitong', name:'Haitong Bank', product:'Depósito HB Sem Mobilização', kind:'Banco', mono:'HB', best:3.30, rateText:'3,05% (3m) · 3,20% (6m) · 3,25% (12m) · 3,30% (24m)', cap:'Sem mínimo', pay:'No fim do prazo', tax:'Retido na fonte', term:true, tag:'Prazo', checked:'7 dez 2026',
     notes:['Depósito a prazo aberto a todos, não só a novos clientes, e sem montante mínimo.','Não mobilizável: o dinheiro fica preso até ao fim e não aceita reforços.','Só por canais digitais (site ou app).','Há uma versão mobilizável a 3,20% (12 meses).','Com menos de €5.000 em depósitos, a conta à ordem custa €50 por ano.','Coberto pelo Fundo de Garantia de Depósitos até €100.000.'] },
-  { id:'bunq', name:'bunq', product:'Conta Poupança', kind:'Neobanco', mono:'BQ', best:3.11, rateText:'3,11% (dinheiro novo) / 1,61%–1,51%', cap:'Até €100.000', pay:'Semanal', tax:'Não retido — declarar no Anexo J', promo:true, tag:'Dinheiro novo', checked:'30 nov 2026',
-    notes:['3,11% sobre o saldo acima do teu "limiar": o saldo mais alto dos últimos 6 meses, recalculado a 1 jan e 1 jul.','Para quem abre agora, todo o saldo rende 3,11% até 1 jan 2027. Depois, o que já lá estava passa a 1,61% (primeiros €10.000) e 1,51% (acima).','Bom para quem vai juntando dinheiro novo; menos para quem deposita tudo de uma vez.','Banco holandês: não retém imposto, tens de declarar os juros no Anexo J.','Coberto pela garantia de depósitos holandesa até €100.000. Sem prazo nem mensalidade na conta poupança.'] },
-  { id:'bai', name:'BAI Europa', product:'DP Não Mobilizável 12 meses', kind:'Banco', mono:'BA', best:3.25, rateText:'3,25% (12m)', cap:'A partir de €1.000', pay:'No fim do prazo', tax:'Retido na fonte', term:true, tag:'Prazo', checked:'30 nov 2026',
+  { id:'bunq', name:'bunq', product:'Conta Poupança', kind:'Neobanco', mono:'BQ', best:3.11, rateText:'3,11% (dinheiro novo) / 1,61%–1,51%', cap:'Até €100.000', pay:'Semanal', tax:'Não retido — declarar no Anexo J', promo:true, tag:'Dinheiro novo', checked:'7 dez 2026',
+    notes:['3,11% sobre o saldo acima do teu "limiar": o saldo mais alto dos últimos 6 meses, recalculado a 1 jan e 1 jul.','Para quem abre agora, todo o saldo rende 3,11% até 1 jan 2027 (faltam poucas semanas). Depois, o que já lá estava passa a 1,61% (primeiros €10.000) e 1,51% (acima).','Bom para quem vai juntando dinheiro novo; menos para quem deposita tudo de uma vez.','Banco holandês: não retém imposto, tens de declarar os juros no Anexo J.','Coberto pela garantia de depósitos holandesa até €100.000. Sem prazo nem mensalidade na conta poupança.'] },
+  { id:'bai', name:'BAI Europa', product:'DP Não Mobilizável 12 meses', kind:'Banco', mono:'BA', best:3.25, rateText:'3,25% (12m)', cap:'A partir de €1.000', pay:'No fim do prazo', tax:'Retido na fonte', term:true, tag:'Prazo', checked:'7 dez 2026',
     notes:['Depósito a prazo de 12 meses a 3,25%, aberto a todos (não só a novos clientes), a partir de €1.000.','Não mobilizável e sem reforços: o dinheiro fica preso até ao fim.','A conta à ordem custa €5,20/mês, mas fica isenta enquanto tiveres um depósito a prazo.','Coberto pelo Fundo de Garantia de Depósitos até €100.000.'] },
-  { id:'cgd', name:'Caixa Geral de Depósitos', product:'Depósito Caixa +Valor', kind:'Banco', mono:'CG', best:3.00, rateText:'3,00% (12m)', cap:'€250 a €15.000', pay:'No fim do prazo', tax:'Retido na fonte', promo:true, term:true, tag:'Novos clientes', checked:'30 nov 2026',
+  { id:'cgd', name:'Caixa Geral de Depósitos', product:'Depósito Caixa +Valor', kind:'Banco', mono:'CG', best:3.00, rateText:'3,00% (12m)', cap:'€250 a €15.000', pay:'No fim do prazo', tax:'Retido na fonte', promo:true, term:true, tag:'Novos clientes', checked:'7 dez 2026',
     notes:['Depósito a prazo de 12 meses a 3,00% para novos clientes com conta aberta desde 5 nov 2026.','Entre €250 e €15.000.','No fim renova a 0,25%: convém mudar o dinheiro antes.','Coberto pelo Fundo de Garantia de Depósitos até €100.000.'] },
-  { id:'cttdp', name:'Banco CTT', product:'DP Novos Montantes', kind:'Banco', mono:'CD', best:3.00, rateText:'3,00% (12m)', cap:'A partir de €5.000 de dinheiro novo', pay:'No fim do prazo', tax:'Retido na fonte', promo:true, term:true, tag:'Dinheiro novo', checked:'30 nov 2026',
-    notes:['Depósito a prazo de 12 meses a 3,00% para dinheiro transferido de outro banco nos 30 dias anteriores.','Mínimo €5.000. Não precisa de ordenado domiciliado.','Renova à taxa do preçário nessa data, normalmente bem mais baixa.','Coberto pelo Fundo de Garantia de Depósitos até €100.000.'] },
-  { id:'caf', name:'Certificados de Aforro', product:'Série F', kind:'Estado', mono:'CA', best:2.50, rateText:'2,500%', cap:'Mínimo €5', pay:'Capitalizam', tax:'Retido na fonte', state:true, tag:'Estado', checked:'30 nov 2026',
-    notes:['Taxa variável, indexada mensalmente à Euribor a 3 meses, com teto de 2,5% (2,5% em dezembro, 4.º mês seguido no teto; a Euribor a 3 meses está perto de 2,8%).','Prémio de permanência de +0,25% do 2.º ao 5.º ano.','Resgatável após 3 meses; os juros capitalizam.','Vendidos nos CTT e no Banco BiG.'] },
+  { id:'cttdp', name:'Banco CTT', product:'DP Novos Montantes', kind:'Banco', mono:'CD', best:3.00, rateText:'3,00% (12m)', cap:'A partir de €5.000 de dinheiro novo', pay:'No fim do prazo', tax:'Retido na fonte', promo:true, term:true, tag:'Dinheiro novo', checked:'7 dez 2026',
+    notes:['Depósito a prazo de 12 meses a 3,00% para dinheiro transferido de outro banco nos 30 dias anteriores.','Um comparador já mostra 2,75%: confirma a taxa antes de abrir.','Mínimo €5.000. Não precisa de ordenado domiciliado.','Renova à taxa do preçário nessa data, normalmente bem mais baixa.','Coberto pelo Fundo de Garantia de Depósitos até €100.000.'] },
+  { id:'caf', name:'Certificados de Aforro', product:'Série F', kind:'Estado', mono:'CA', best:2.50, rateText:'2,500%', cap:'Mínimo €5', pay:'Capitalizam', tax:'Retido na fonte', state:true, tag:'Estado', checked:'7 dez 2026',
+    notes:['Taxa variável, indexada mensalmente à Euribor a 3 meses, com teto de 2,5% (2,5% em dezembro, 4.º mês seguido no teto).','Prémio de permanência de +0,25% do 2.º ao 5.º ano.','Resgatável após 3 meses; os juros capitalizam.','Vendidos nos CTT e no Banco BiG.'] },
   { id:'ctp', name:'Certificados do Tesouro', product:'Série 5', kind:'Estado', mono:'TS', best:3.35, rateText:'2,35% → 3,35%', cap:'Mínimo €1.000', pay:'Cupão anual', tax:'Retido na fonte', state:true, tag:'Estado',
     notes:['Taxa fixa que sobe todos os anos, prazo de 10 anos (média ≈2,71%).','Sem capitalização: juros pagos em cupão anual.','Lançado em jul 2026, substitui a série CTPV.'] },
 ];
@@ -55,15 +57,16 @@ function gross(id, A, m, sal) {
   const y = m / 12, f = x => Math.min(m, x) / 12, r = x => Math.max(0, m - x) / 12;
   switch (id) {
     case 'tr': { const p = Math.min(m, 3) / 12; return Math.min(A, 20000) * (.04 * p + .025 * (y - p)) + Math.max(0, A - 20000) * .025 * y; }
-    case 't212': return Math.min(A, 100000) * .025 * y;
+    case 't212': return Math.min(A, 100000) * .028 * y;
     case 'xtb': return Math.min(A, 20000) * (.045 * f(3) + .011 * r(3)) + Math.max(0, A - 20000) * .011 * y;
     case 'openbank': return Math.min(A, 500000) * (.025 * f(6) + (sal ? .02 : .01) * r(6));
-    case 'klarna': return A * (m < 12 ? .0242 : m < 24 ? .0295 : m < 36 ? .0315 : m < 48 ? .0319 : .0324) * y;
+    case 'klarna': return A * (m < 6 ? .033 : m < 12 ? .034 : m < 24 ? .0357 : m < 36 ? .0315 : m < 48 ? .0319 : .0324) * y;
     case 'novobanco': return Math.min(A, 5000) * .03 * f(12);
     case 'revolut': return Math.min(A, 100000) * .015 * y;
     case 'bankinter': return sal ? Math.min(A, 10000) * (.05 * f(12) + .02 * (Math.min(m, 24) - Math.min(m, 12)) / 12) : Math.min(A, 100000) * (.03 * f(3) + .025 * r(3));
     case 'ctt': return Math.min(A, 5000) * (sal ? .03 : .005) * y;
     case 'activo': return Math.min(A, 20000) * .025 * y;
+    case 'activodp': return A < 500 ? 0 : Math.min(A, 100000) * .035 * f(6);
     case 'montepio': return A * .0175 * y;
     case 'millennium': return A * .002 * y;
     case 'big': return A * (.01 * f(3) + .015 * r(3));
@@ -80,24 +83,26 @@ function gross(id, A, m, sal) {
 }
 
 const ALERTS = [
-  { id:'a20261130a', icon:'ph-x-circle', title:'Trading 212: hoje é o último dia', body:'Os 4,20% durante 4 meses só valem para contas abertas até hoje, 30 nov. A partir de amanhã, contas novas rendem 2,50%.', when:'hoje', pid:'t212' },
-  { id:'a20261130b', icon:'ph-sparkle', title:'Novo: CGD a 3% a 12 meses', body:'Depósito Caixa +Valor para novos clientes (conta aberta desde 5 nov), de €250 a €15.000. Renova a 0,25%.', when:'hoje', pid:'cgd' },
-  { id:'a20261130c', icon:'ph-sparkle', title:'Novo: Banco CTT a 3% a 12 meses', body:'DP Novos Montantes para dinheiro vindo de outro banco, a partir de €5.000. Sem exigir ordenado.', when:'hoje', pid:'cttdp' },
-  { id:'a20261130d', icon:'ph-shield-check', title:'Certificados de Aforro: 2,5% em dezembro', body:'Quarto mês seguido no teto. A Euribor a 3 meses está perto de 2,8%, acima do limite.', when:'hoje', pid:'caf' },
-  { id:'a20261130e', icon:'ph-thermometer', title:'BCE decide a 17 dez', body:'A taxa de depósito está em 2,50%. O mercado espera subida para 2,75%, o que pode puxar as taxas das contas.', when:'hoje', pid:'tr' },
-  { id:'a20261123a', icon:'ph-sparkle', title:'Novo: bunq a 3,11%', body:'Conta poupança holandesa. Quem abre agora tem 3,11% em todo o saldo até 1 jan; depois só no dinheiro novo. Declarar no Anexo J.', when:'23 nov', pid:'bunq' },
+  { id:'a20261207a', icon:'ph-trend-up', title:'Klarna sobe: 3,57% a 12 meses', body:'Os prazos curtos subiram muito: 3,30% a 3 meses, 3,40% a 6 e 3,57% a 12, desde €1. Juros a declarar no Anexo J.', when:'hoje', pid:'klarna' },
+  { id:'a20261207b', icon:'ph-sparkle', title:'Novo: ActivoBank a 3,50% a 6 meses', body:'Depósito para novos clientes, de €500 a €100.000, com imposto retido na fonte.', when:'hoje', pid:'activodp' },
+  { id:'a20261207c', icon:'ph-thermometer', title:'Inflação desce para 3,4%', body:'Estimativa do INE para novembro (3,8% em outubro). Com ordenado, a Bankinter (3,60% líquido) volta a bater a inflação.', when:'hoje', pid:'bankinter' },
+  { id:'a20261207d', icon:'ph-trend-up', title:'Trading 212: contas novas a 2,80%', body:'Depois do fim da promo de 4,20%, as contas novas em Portugal rendem 2,80% até €100.000.', when:'hoje', pid:'t212' },
+  { id:'a20261207e', icon:'ph-trend-up', title:'Revolut sobe Metal e Ultra', body:'Metal passa a 2,50% e Ultra a 2,75%. Os planos grátis ficam em 1,50%.', when:'hoje', pid:'revolut' },
+  { id:'a20261207f', icon:'ph-gift', title:'XTB: 4,5% só até 31 dez', body:'A boas-vindas de 4,5% durante 90 dias só vale para contas abertas este mês, com 1 ordem por mês.', when:'hoje', pid:'xtb' },
+  { id:'a20261130e', icon:'ph-thermometer', title:'BCE decide a 17 dez', body:'A taxa de depósito está em 2,50%. O mercado espera subida para 2,75%, o que pode puxar as taxas das contas.', when:'30 nov', pid:'tr' },
 ];
 const PROMOS = [
   { pid:'bankinter', title:'Conta Mais Ordenado', rate:'5,00%', dur:'1.º ano, até €10.000, com ordenado', m:12, sal:true },
   { pid:'xtb', title:'Boas-vindas', rate:'4,50%', dur:'90 dias, até €20.000 · 1 ordem por mês · abrir até 31 dez', m:3 },
   { pid:'bigsd', title:'Super Depósito', rate:'4,00%', dur:'Prazo de 3 meses, €5.000–€50.000', m:3 },
   { pid:'tr', title:'Conta remunerada', rate:'4,00%', dur:'Até €20.000, até 1 mar 2027', m:3 },
+  { pid:'activodp', title:'Depósito Novos Clientes', rate:'3,50%', dur:'Prazo de 6 meses, €500–€100.000', m:6 },
   { pid:'bunq', title:'Conta Poupança', rate:'3,11%', dur:'Saldo todo até 1 jan 2027, depois só dinheiro novo', m:1 },
   { pid:'cgd', title:'Caixa +Valor', rate:'3,00%', dur:'Prazo de 12 meses, €250–€15.000, novos clientes', m:12 },
   { pid:'cttdp', title:'DP Novos Montantes', rate:'3,00%', dur:'Prazo de 12 meses, desde €5.000 de dinheiro novo', m:12 },
   { pid:'novobanco', title:'DP Novos Recursos', rate:'3,00%', dur:'Prazo de 12 meses, até €5.000', m:12 },
   { pid:'openbank', title:'Poupança Boas-vindas', rate:'2,50%', dur:'Primeiros 6 meses', m:6 },
-  { pid:'t212', title:'Cash remunerado', rate:'4,20%', dur:'Só para contas abertas até 30 nov', ended:true },
+  { pid:'t212', title:'Cash remunerado', rate:'4,20%', dur:'Acabou a 30 nov; contas novas a 2,80%', ended:true },
   { pid:'activo', title:'Conta PoupeUp', rate:'5,00%', dur:'Campanha terminou em outubro', ended:true },
 ];
 const PERKS = [
@@ -213,7 +218,7 @@ class App extends Component {
     return html`
       <div class="screen" style="gap:22px">
         <div>
-          <div class="small" style="font-size:12px">Semana 49 · 30 nov–6 dez</div>
+          <div class="small" style="font-size:12px">Semana 50 · 7–13 dez</div>
           <h2 style="margin-top:2px">O teu resumo</h2>
         </div>
         <button class="tap" onClick=${() => this.openDetail('tr')} style="padding:18px;border-radius:var(--radius-lg);background:var(--color-accent-900);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px">
@@ -229,20 +234,20 @@ class App extends Component {
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <div class="card elev-sm" style="gap:2px;padding:12px"><span class="small">Taxa de depósito BCE</span><span style="font-size:22px;font-weight:600">2,50%</span><span class="small">desde 16 set</span></div>
-          <div class="card elev-sm" style="gap:2px;padding:12px"><span class="small">Inflação Portugal</span><span style="font-size:22px;font-weight:600">3,8%</span><span class="small">out 2026</span></div>
+          <div class="card elev-sm" style="gap:2px;padding:12px"><span class="small">Inflação Portugal</span><span style="font-size:22px;font-weight:600">3,4%</span><span class="small">nov 2026 (estimativa)</span></div>
         </div>
 
         <section style="display:flex;flex-direction:column;gap:10px">
           <h6>Bate a inflação depois de impostos?</h6>
           <div class="card elev-sm" style="padding:16px 14px 12px;gap:12px">
-            <div style="position:relative;height:44px" role="img" aria-label="Taxas líquidas das contas comparadas com a inflação de 3,8%">
+            <div style="position:relative;height:44px" role="img" aria-label="Taxas líquidas das contas comparadas com a inflação de 3,4%">
               <div style="position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:var(--color-neutral-800)"></div>
-              <div style="position:absolute;left:95%;top:0;bottom:0;width:1px;background:#000"></div>
-              <div style="position:absolute;left:95%;top:-2px;transform:translateX(-92%);font-size:10px;white-space:nowrap;background:#fff;padding:0 3px">inflação 3,8%</div>
+              <div style="position:absolute;left:85%;top:0;bottom:0;width:1px;background:#000"></div>
+              <div style="position:absolute;left:85%;top:-2px;transform:translateX(-92%);font-size:10px;white-space:nowrap;background:#fff;padding:0 3px">inflação 3,4%</div>
               ${netDots.map(d => html`<div title=${d.name} style="position:absolute;top:16px;left:${d.left}%;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #fff;background:${d.on ? '#000' : 'var(--color-neutral-600)'}"></div>`)}
             </div>
             <div class="small" style="display:flex;justify-content:space-between;font-size:10px"><span>0%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span></div>
-            <p style="font-size:13px">Nenhuma das ${P.length} contas que seguimos bate a inflação de 3,8% depois de impostos. A mais perto é a <b style="font-weight:600">Bankinter com ordenado</b> (3,60% líquido).</p>
+            <p style="font-size:13px">Só 1 das ${P.length} contas que seguimos bate a inflação de 3,4% depois de impostos: a <b style="font-weight:600">Bankinter com ordenado</b> (3,60% líquido, no 1.º ano e até €10.000). A seguir vem a XTB (3,24% líquido, 90 dias).</p>
           </div>
         </section>
 
@@ -284,7 +289,7 @@ class App extends Component {
           <button onClick=${() => this.go('jovem')} class="btn btn-secondary" style="flex-direction:column;gap:6px;padding:14px 6px;font-size:12px"><i class="ph ph-student" style="font-size:22px" aria-hidden="true"></i>Menos de 35</button>
           <button onClick=${() => this.go('calc')} class="btn btn-secondary" style="flex-direction:column;gap:6px;padding:14px 6px;font-size:12px"><i class="ph ph-calculator" style="font-size:22px" aria-hidden="true"></i>Simular</button>
         </div>
-        <p class="small">Dados atualizados a 30 nov 2026. Informativo, não é aconselhamento financeiro. Confirma sempre com a instituição.</p>
+        <p class="small">Dados atualizados a 7 dez 2026. Informativo, não é aconselhamento financeiro. Confirma sempre com a instituição.</p>
       </div>`;
   }
 
@@ -330,7 +335,7 @@ class App extends Component {
               <span style="position:relative;height:6px;border-radius:3px;background:var(--color-neutral-900);display:block;width:100%">
                 <span style="position:absolute;left:0;top:0;bottom:0;width:${p.best / SCALE * 100}%;border-radius:3px;background:var(--color-accent-700)"></span>
                 <span style="position:absolute;left:0;top:0;bottom:0;width:${n / SCALE * 100}%;border-radius:3px;background:#000"></span>
-                <span style="position:absolute;left:69.09%;top:-3px;bottom:-3px;width:1px;background:#000"></span>
+                <span style="position:absolute;left:61.82%;top:-3px;bottom:-3px;width:1px;background:#000"></span>
                 <span style="position:absolute;left:45.45%;top:-3px;bottom:-3px;border-left:1px dashed var(--color-neutral-500)"></span>
               </span>
             </button>`; })}
@@ -346,7 +351,7 @@ class App extends Component {
     const cmp = P.map(p => ({ p, v: net(gross(p.id, s.amount, s.months, s.salary)) })).sort((a, b) => b.v - a.v).slice(0, 7);
     const maxV = cmp[0].v || 1;
     const sorted = [...P].sort((a, b) => b.best - a.best);
-    const note = n >= infl ? 'Ganhas à inflação neste período.' : `A inflação de 3,8% custa ${eur(infl)} no mesmo período, por isso perdes ${eur(infl - n)} de poder de compra.`;
+    const note = n >= infl ? 'Ganhas à inflação neste período.' : `A inflação de 3,4% custa ${eur(infl)} no mesmo período, por isso perdes ${eur(infl - n)} de poder de compra.`;
     return html`
       <div class="screen" style="gap:18px">
         <h2>Simular ganhos</h2>
